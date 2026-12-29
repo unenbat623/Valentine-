@@ -7,11 +7,11 @@ const playfair = { variable: '--font-playfair', className: '' };
 const inter = { variable: '--font-inter', className: '' };
 
 export const metadata: Metadata = {
+  manifest: "/manifest.json",
+  icons: { icon: "/icon-192.png", apple: "/apple-touch-icon.png" },
+  appleWebApp: { capable: true, title: "My story" },
     title: 'My story with you',
     description: 'A deeply emotional, cinematic romantic journey.',
-    icons: {
-        icon: './logo.png',
-    },
 };
 
 export const viewport: Viewport = {
@@ -32,6 +32,7 @@ export default function RootLayout({
             <body className={`${inter.className} bg-black`}>
                 <div className="film-grain" />
                 {children}
+                <script src="/pwa.js" defer />
             </body>
         </html>
     );
